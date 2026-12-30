@@ -1483,20 +1483,25 @@
       .hero h1 { font-size: clamp(19px, 6.1vw, 32px); letter-spacing: 0.2px; line-height: 1.2; }
       .hero-sub { font-size: clamp(12px, 3.3vw, 14px); margin-top: 7px; }
       .hero-meta { gap: 7px; }
-      .hero-pill { font-size: clamp(10.5px, 2.85vw, 12px); padding: 4px 10px; }
+      .hero-pill { font-size: clamp(10.5px, 2.85vw, 12px); padding: 4px 10px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 48, 86, 0.56); }
       .kpi-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(7px, 2vw, 10px); margin-top: 8px; }
-      .hero-kpi-toggle { display: flex; }
+      .hero-kpi-toggle { display: flex; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 48, 86, 0.62); }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(7px, 2vw, 10px); margin-top: 10px; }
       .kpi-grid.mobile-collapsed { display: none; }
-      .kpi-card { display: flex; flex-direction: column; padding: clamp(9px, 2.5vw, 12px) clamp(8px, 2.4vw, 12px); border-radius: 11px; min-width: 0; overflow: hidden; }
-      .kpi-label { font-size: clamp(9.5px, 2.65vw, 11.5px); gap: 4px; flex-wrap: wrap; line-height: 1.35; letter-spacing: 0; }
+      .kpi-card { display: flex; flex-direction: column; padding: clamp(9px, 2.5vw, 12px) clamp(8px, 2.4vw, 12px); border-radius: 11px; min-width: 0; overflow: hidden; backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(160deg, rgba(11, 52, 92, 0.78) 0%, rgba(7, 36, 68, 0.68) 100%); }
+      .kpi-card.kpi-gold { background: linear-gradient(160deg, rgba(64, 56, 26, 0.82) 0%, rgba(12, 45, 78, 0.72) 100%); }
+      .kpi-card.kpi-rec { background: linear-gradient(160deg, rgba(14, 68, 76, 0.82) 0%, rgba(10, 44, 78, 0.72) 100%); }
+      .kpi-card.kpi-intl { background: linear-gradient(160deg, rgba(14, 62, 104, 0.84) 0%, rgba(10, 44, 78, 0.72) 100%); }
+      .kpi-card.kpi-dom { background: linear-gradient(160deg, rgba(72, 34, 60, 0.82) 0%, rgba(12, 44, 78, 0.72) 100%); }
+      .kpi-label { font-size: clamp(9.2px, 2.52vw, 11.2px); gap: 3px; flex-wrap: nowrap; white-space: nowrap; line-height: 1.35; letter-spacing: 0; }
       .kpi-summary-grid .kpi-label { font-size: clamp(9.2px, 2.5vw, 11.5px); flex-wrap: nowrap; gap: 3px; white-space: nowrap; }
       .kpi-count-pill { font-size: clamp(8.8px, 2.35vw, 10.5px); padding: 1px 5px; }
       .kpi-summary-grid .kpi-count-pill { font-size: clamp(8.4px, 2.2vw, 10.5px); padding: 1px 4px; }
       .kpi-value, .kpi-summary-grid .kpi-value { font-size: clamp(13px, 3.85vw, 17px); margin-top: auto; padding-top: 5px; line-height: 1.25; white-space: nowrap; }
       .kpi-split { font-size: clamp(9.5px, 2.65vw, 11.2px); line-height: 1.45; margin-top: 4px; overflow-wrap: anywhere; }
       .hero-fan-actions { gap: 7px; margin-top: 13px; padding-top: 12px; }
-      .hero-act-btn { font-size: clamp(11px, 3vw, 12.2px); padding: 6px 11px; }
+      .hero-act-btn { font-size: clamp(11px, 3vw, 12.2px); padding: 6px 11px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .hero-act-btn:not(.gold) { background: rgba(11, 52, 92, 0.68); }
       .nav-inner { padding: 8px 12px; gap: 8px; }
       .nav-tools { gap: 5px; }
       .btn-nav-tool { font-size: 11.5px; padding: 5px 9px; }
@@ -1563,7 +1568,9 @@
       .an-svg-stage::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
       main { padding: 0 12px; margin: 16px auto 48px; }
       section { padding: 18px 14px; border-radius: 14px; margin-bottom: 18px; }
+      .sec-head { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 12px; margin-bottom: 16px; }
       .sec-title { font-size: 18px; }
+      .toc-link { padding: 9px 9px; font-size: 12.2px; white-space: nowrap; }
       .honor-grid { grid-template-columns: 1fr; }
       .two-col { grid-template-columns: 1fr; }
       .year-block { padding-left: 14px; }
@@ -2074,7 +2081,8 @@
       }
     }
     @media (max-width: 355px) {
-      .kpi-summary-grid .kpi-label { flex-direction: column; align-items: flex-start; gap: 3px; white-space: normal; font-size: 10px; }
+      .kpi-label, .kpi-summary-grid .kpi-label { flex-direction: column; align-items: flex-start; gap: 3px; white-space: normal; font-size: 10px; }
+      .toc-link { padding: 8px 7px; font-size: 11.4px; }
     }
 
     /* Back to Top */
@@ -2216,7 +2224,7 @@
         <div class="kpi-split">单项：1金4铜<br>接力：2银1铜</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">亚运会 · 中国女泳历史最多金<span class="kpi-count-pill">15枚</span></div>
+        <div class="kpi-label">亚运会 · 中国女泳最多金<span class="kpi-count-pill">15枚</span></div>
         <div class="kpi-value">13金 2银</div>
         <div class="kpi-split">单项：6金2银<br>接力：7金</div>
       </div>
@@ -2226,7 +2234,7 @@
         <div class="kpi-split">单项：1银<br>接力：1银</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">世界大学生运动会 · 2023成都<span class="kpi-count-pill">9枚</span></div>
+        <div class="kpi-label">世界大运会 · 2023成都<span class="kpi-count-pill">9枚</span></div>
         <div class="kpi-value">9金</div>
         <div class="kpi-split">单项：4金<br>接力：5金</div>
       </div>
@@ -2311,7 +2319,7 @@
     <p class="intro-text" id="introText">张雨霏，中国游泳队领军人物，国际级运动健将，游泳奥运冠军、游泳世界冠军。她以 <strong>10枚奥运奖牌</strong> 成为中国奥运史上获得奖牌数最多的运动员，以 <strong>13枚亚运金牌</strong> 创造中国女子游泳亚运历史新高，并荣膺杭州第19届亚运会“最具价值运动员（MVP）”。同时，她是中国游泳队国际大赛及国际比赛接力出场枪数最多的运动员、中国游泳选手世界杯奖牌总数第一人。截至2026年12月，她已实现长池与短池女子50米蝶泳、100米蝶泳<strong>四项亚洲纪录全包揽</strong>，现共保持 <strong>10项亚洲纪录（AR）与2项全国纪录（NR）</strong>，并曾创造女子200米蝶泳奥运会纪录及两项接力世界纪录。</p>
     <div class="hl-subhead">
       <span class="hl-subhead-title">生涯六大高光坐标</span>
-      <span class="hl-subhead-tip">点击任意卡片直达对应深度档案</span>
+      <span class="hl-subhead-tip">点击卡片直达对应板块</span>
     </div>
     <div class="highlights-grid" id="highlightsGrid">
       <div class="hl-card hl-gold" onclick="jumpToSection('honors',()=>setHonorCat('olympics'))"><div class="hl-top"><span class="hl-tag">中国奥运历史奖牌王</span><span class="hl-jump">查看奥运荣誉 →</span></div><div class="hl-stat">奥运 2金3银5铜（共10枚）</div><div class="hl-desc">三届奥运连夺10牌，2024巴黎单届狂揽6牌，加冕中国奥运史奖牌第一人</div></div>
@@ -3565,7 +3573,7 @@
         <a class="toc-link" href="#meet-starts" onclick="return tocJump('meet-starts', event)">09 · 劳模总枪数榜</a>
         <a class="toc-link" href="#honors" onclick="return tocJump('honors', event)">10 · 主要荣誉汇总</a>
         <a class="toc-link" href="#timeline" onclick="return tocJump('timeline', event)">11 · 职业生涯编年史</a>
-        <a class="toc-link" href="#social" onclick="return tocJump('social', event)">12 · 个人荣光与社会担当</a>
+        <a class="toc-link" href="#social" onclick="return tocJump('social', event)">12 · 荣誉与担当</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
         <button class="fan-tool-btn gold" onclick="closeTocDrawer();openPosterModal('overview')">生成战绩海报</button>
@@ -3877,9 +3885,9 @@ function renderAll() {
     ['奥运会 · 中国奥运历史第一', 'olympics', 'kpi-gold'],
     ['长池世锦赛 · 50m', 'worlds-lc', ''],
     ['短池世锦赛 · 25m', 'worlds-sc', ''],
-    ['亚运会 · 中国女泳历史最多金', 'asian', ''],
+    ['亚运会 · 中国女泳最多金', 'asian', ''],
     ['亚洲游泳锦标赛 · 2016东京', 'asian-champ', ''],
-    ['世界大学生运动会 · 2023成都', 'universiade', ''],
+    ['世界大运会 · 2023成都', 'universiade', ''],
     ['青年奥运会 · 2014南京', 'yog', ''],
     ['世界军人运动会 · 2019武汉', 'military', ''],
     ['冠军游泳系列赛 · 2019广州', 'champions', ''],
@@ -4350,7 +4358,9 @@ function buildProgSvg(ev, compact = false) {
       const nearPbLine = p.cumPb !== null && Math.abs(y - yAt(p.cumPb)) < 16 && !p.isPb;
       const dy = p.isPb ? -13 : (nearPbLine ? 17 : -11);
       const lbl = isBest ? `★ ${p.sb} ${ev.pb_badge}` : (p.isPb ? `★${p.sb}` : p.sb);
-      svg += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="middle" font-size="${p.isPb ? 11.5 : 10.2}" font-weight="${p.isPb ? '800' : '600'}" fill="${isBest ? '#b45309' : (p.isPb ? '#92400e' : '#475569')}">${lbl}</text>`;
+      const anchor = idx === 0 ? 'start' : (idx === validCoords.length - 1 ? 'end' : 'middle');
+      const lx = idx === 0 ? x + 4 : (idx === validCoords.length - 1 ? x - 2 : x);
+      svg += `<text x="${lx.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" font-size="${p.isPb ? 11.5 : 10.2}" font-weight="${p.isPb ? '800' : '600'}" fill="${isBest ? '#b45309' : (p.isPb ? '#92400e' : '#475569')}">${lbl}</text>`;
     } else if (isBest || idx === 0 || idx === validCoords.length - 1) {
       let dy, lx = x, anchor;
       if (isBest) {
@@ -4668,6 +4678,7 @@ function scrollToSectionNow(secId, smooth = true) {
   if (el.scrollIntoView) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
   return null;
 }
+let NAV_LOCK_UNTIL = 0;
 function syncActiveNav(secId) {
   const links = document.querySelectorAll('.nav-links a[href^="#"]');
   const navWrap = (typeof document.querySelector === 'function') ? document.querySelector('.nav-links') : null;
@@ -4679,20 +4690,28 @@ function syncActiveNav(secId) {
       navWrap.scrollLeft = Math.max(0, center);
     }
   });
+  syncHorizontalFades();
 }
-function jumpToSection(secId, afterFn) {
+function jumpToSection(secId, afterFn, forceInstant = false) {
   if (typeof afterFn === 'function') afterFn();
   const el = document.getElementById(secId);
   if (!el) return;
+  NAV_LOCK_UNTIL = Date.now() + 480;
   syncActiveNav(secId);
   const startY = (typeof window !== 'undefined') ? ((window.scrollY !== undefined ? window.scrollY : window.pageYOffset) || 0) : 0;
-  const targetY = scrollToSectionNow(secId, true);
-  if (typeof setTimeout === 'function' && targetY !== null && Math.abs(targetY - startY) > 20) {
+  const isMob = (typeof window !== 'undefined' && (window.innerWidth || 1200) <= 768);
+  const approxDist = el.getBoundingClientRect ? Math.abs(el.getBoundingClientRect().top) : 0;
+  const useSmooth = !forceInstant && !(isMob && approxDist > 1200);
+  const targetY = scrollToSectionNow(secId, useSmooth);
+  if (useSmooth && typeof setTimeout === 'function' && targetY !== null && Math.abs(targetY - startY) > 20) {
     setTimeout(() => {
       const nowY = (typeof window !== 'undefined') ? ((window.scrollY !== undefined ? window.scrollY : window.pageYOffset) || 0) : 0;
       const movedToward = targetY > startY ? (nowY - startY) : (startY - nowY);
       if (movedToward < 2) scrollToSectionNow(secId, false);
     }, 120);
+  }
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => syncActiveNav(secId));
   }
 }
 function tocJump(secId, evt) {
@@ -4702,7 +4721,7 @@ function tocJump(secId, evt) {
   }
   closeTocDrawer();
   hideAnTip(true);
-  jumpToSection(secId);
+  jumpToSection(secId, null, true);
   return false;
 }
 document.getElementById('timelineSearch').addEventListener('input', applyTimelineFilter);
@@ -5188,6 +5207,7 @@ function initScrollUX() {
     const linkMap = {};
     navLinks.forEach(a => { linkMap[a.getAttribute('href').slice(1)] = a; });
     const io = new IntersectionObserver((entries) => {
+      if (Date.now() < NAV_LOCK_UNTIL) return;
       entries.forEach(en => {
         if (en.isIntersecting && linkMap[en.target.id]) {
           navLinks.forEach(a => a.classList.remove('nav-active'));
